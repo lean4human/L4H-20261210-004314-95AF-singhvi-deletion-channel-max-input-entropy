@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=1 the two alternating choices are exactly the two one-bit words. The m=0 received length lies outside the positive-length clause.",
+      "clause": "deletion-maximizers",
+      "conclusion": "The entropy of every y is at most that of the alternating word beginning in zero. Equality is equivalent to being that word or its bitwise complement.",
+      "definitions": "N(y,x) counts masks in the transmitted word x of length m+2. D_m uses its normalized posterior entropy in bits.",
+      "dependencies": "The first conjunct consumes deletionPosterior and the finite Shannon sum divided by Real.log 2. Zero-based odd parity is the bit value one.",
+      "hypotheses": "The prior is uniform on binary input words of length m+2 and exactly two distinct positions are deleted under the uniform mask law.",
+      "nonvacuity": "The parity word exists at each admissible length. A transmitted word containing y with two appended bits gives positive posterior mass.",
+      "quantifiers": "For each natural received length m at least one, the bound and equality characterization hold for every m-bit received word y.",
+      "scope_and_credit": "The authors ask for maximizing sequences in Section VII-A. The binary alternating pair and the biconditional belong to the TrureTuring answer to that question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the lower endpoint m=1 the binomial factor is three and every logarithm used in the identity has a positive argument.",
+      "clause": "deletion-value",
+      "conclusion": "The value is log base two of the normalizing mass minus the sum of four times the square of m, 3m log base two of 3, and (m+1) log base two of m+1, divided by the same mass.",
+      "definitions": "The logarithms have base two, and the normalizing mass for the deletion posterior is four times the binomial coefficient of m+2 choose two.",
+      "dependencies": "The second conjunct divides the Shannon sum by Real.log 2 and uses Real.logb 2, a real square of m and the same Nat.choose on both sides of the fraction.",
+      "hypotheses": "This is the same binary two-deletion model with uniform input and uniformly sampled deletion positions as in the maximizer clause.",
+      "nonvacuity": "The alternating word is explicitly given for every m. Each two-position choice and each of the four deleted bit pairs contributes one mask to the total mass.",
+      "quantifiers": "For every natural received length m at least one, the value is asserted at the canonical alternating received word of length m.",
+      "scope_and_credit": "Section VII-A asks for the associated maximal value, and Lemma 2 gives the general posterior identity. The explicit alternating numerator comes from TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admissible received length is five. Received lengths two, three and four are covered by the respective finite clauses.",
+      "clause": "insertion-maximizers",
+      "conclusion": "The entropy is bounded above by the length-(m+2) alternating word starting with zero, with equality precisely for it and its bitwise complement.",
+      "definitions": "I_m uses N(x,y) for the count of embeddings of m-bit transmitted x in the longer received y, followed by normalization and bit entropy.",
+      "dependencies": "The third conjunct uses insertionPosterior and Real.log 2, with the parity test and Boolean complement at the received length m+2.",
+      "hypotheses": "The transmitter is uniform at length m. The two inserted positions in y and the pair of inserted bits are chosen uniformly.",
+      "nonvacuity": "The parity word and its complement exist in each length. Deleting any two distinct positions from a received word supplies a positive-mass input.",
+      "quantifiers": "For every natural transmitted length m at least three, the inequality and equality criterion hold for each binary received word y of length m+2.",
+      "scope_and_credit": "Section VII-A asks for the maximizing sequences for two insertions. TrureTuring supplies this exact alternating equality characterization in the binary range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=3 the binomial mass is ten and the logarithm in the numerator takes argument four. The smaller cases have their own maxima.",
+      "clause": "insertion-value",
+      "conclusion": "The maximum equals log base two of the binomial mass minus (m+1) log base two of m+1 divided by that same mass.",
+      "definitions": "The total multiplicity is the binomial coefficient of m+2 choose two, and the entropy and all displayed logarithms are in bits.",
+      "dependencies": "The fourth conjunct uses Real.logb 2 on the binomial mass and on m+1, with the correction divided by the same binomial coefficient.",
+      "hypotheses": "The model keeps the uniform binary source, uniform inserted positions and bits, and exactly two inserted symbols.",
+      "nonvacuity": "The alternating received word exists at every admissible length and the mass counts all two-position choices in a word of length at least five.",
+      "quantifiers": "For each natural transmitted length m at least three, the identity concerns the alternating insertion output of length m+2.",
+      "scope_and_credit": "Section VII-A asks for this maximal value and Lemma 3 supplies the general entropy form. TrureTuring supplies the evaluated alternating formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-input case has positive posterior denominator one. It follows the channel definition in Section III at the allowed length in the registered claim.",
+      "clause": "insertion-zero",
+      "conclusion": "All four received words have posterior entropy zero, so all are maximizers and the maximum is zero at this length.",
+      "definitions": "There is one empty transmitted word and its unique empty embedding mask in any y makes the insertion posterior a point mass.",
+      "dependencies": "The fifth conjunct specializes insertionPosterior to m := 0 and gives entropy zero for each y in Fin 2 → Bool.",
+      "hypotheses": "The binary two-insertion mechanism allows empty input, and the two uniformly chosen inserted bits supply the entire received word.",
+      "nonvacuity": "The empty word is an actual input and every ordered pair of received bits is an available output with positive probability.",
+      "quantifiers": "The transmitted length is fixed at zero and the identity is universal over all binary received words of length two.",
+      "scope_and_credit": "The paper poses the two-insertion identification problem. This empty-input boundary case is included in the TrureTuring registered characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This is the received-length-three case. Its total embedding count is three, and two constant words have only one input in their posterior support.",
+      "clause": "insertion-one",
+      "conclusion": "The exact maximum is the defined entropy I_1(010), attained precisely when both bit values occur in the received word.",
+      "definitions": "The received word 010 is the zero-start parity word on Fin 3. The predicate of being nonconstant is the existence of two positions with different bits.",
+      "dependencies": "The sixth conjunct compares entropy with the Fin 3 parity word and represents the biconditional using ∃ i j, y i ≠ y j.",
+      "hypotheses": "The probability law is the binary two-insertion model with uniform one-bit input and uniform inserted positions and bit values.",
+      "nonvacuity": "The output 010 is nonconstant and attains the bound. Every received word contains at least one one-bit input as a subsequence.",
+      "quantifiers": "The transmitted length is fixed at one and the comparison and equality criterion cover every binary received word y of length three.",
+      "scope_and_credit": "The first bullet in Section VII-A gives the question. The exact length-three alternative to the alternating-only equality rule comes from TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This is the received-length-four case. It precedes the alternating-only regime and its posterior denominator is the six two-position choices.",
+      "clause": "insertion-two",
+      "conclusion": "The exact maximum is the defined entropy I_2(0110), attained precisely by 0110 and 1001.",
+      "definitions": "The canonical output is 0110 and its bitwise complement is 1001. Both are words on Fin 4, and I_2 sums over two-bit inputs.",
+      "dependencies": "The last conjunct uses the Boolean literals for 0110 and 1001 in the equality iff, and uses the first literal word in the upper bound.",
+      "hypotheses": "Exactly two insertions occur with the same uniform binary input, position law and inserted-bit law at this fixed length.",
+      "nonvacuity": "The explicit word 0110 is a witness of attainment. Removing two positions from any y supplies a two-bit input with positive weight.",
+      "quantifiers": "The transmitted length is fixed at two and the inequality and equality criterion apply to every received binary word of length four.",
+      "scope_and_credit": "The authors ask for the complete set of maximizers and associated values. TrureTuring supplies these two length-four maximizing words.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b978a36062e776e4ecab96ddaf97b515f1f8083fc0120e9b022569230688307b",
+  "repository": "lean4human/L4H-20261210-004314-95AF-singhvi-deletion-channel-max-input-entropy",
+  "reviewer_operation": "site-review-TRy06BlzSkAbj3M3SbbhT5gABrOAniAzvSHh7o4ZXLw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven anchored rows cover the full registered binary characterization answering Section VII-A, first bullet, of arXiv:2407.10026v2. Section III fixes the mask multiplicities, channel directions and uniform source, and Section IV gives the entropy normalization. The target gives the upper bounds, both directions of the equality tests, the two main closed values and all three short insertion cases. The zero received length for deletion has one possible output and uniform posterior on four inputs, so its entropy is two bits directly from the channel definitions. The hypotheses and credit identify the binary scope and distinguish the authors’ question from the solution in the pinned TrureTuring declaration.",
+  "source_digest": "0d4f0a0a84d625181924742c98c28fff2a22fce4e6cc544d7bc53a6a84d8a8ca",
+  "target_id": "proposition"
+}
