@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-004314-95AF-singhvi-deletion-channel-max-input-entropy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the sequences attaining maximum input entropy and the corresponding values for the binary two-deletion and two-insertion channels. Define the posterior entropies of the received word $y$ by\n$$\nD_m(y)=H\\left(x\\mapsto\\frac{N(y,x)}{\\sum_{z\\in\\{0,1\\}^{m+2}}N(y,z)}\\right),\\qquad y\\in\\{0,1\\}^m,\n$$\nwhere $x$ ranges over $\\{0,1\\}^{m+2}$, and\n$$\nI_m(y)=H\\left(x\\mapsto\\frac{N(x,y)}{\\sum_{z\\in\\{0,1\\}^{m}}N(z,y)}\\right),\\qquad y\\in\\{0,1\\}^{m+2},\n$$\nwhere $x$ ranges over $\\{0,1\\}^m$. Here $m$ is the received length for deletion and the transmitted length for insertion.\n\nEstablish the following precise characterization.\n\n- For every $m\\ge 1$, $D_m(y)\\le D_m(a_m)$, with equality exactly for $y=a_m$ or $y=\\bar a_m$. The maximum is\n$$\nD_m(a_m)=\\log_2\\left(4\\binom{m+2}{2}\\right)\n-\\frac{4m^2+3m\\log_2 3+(m+1)\\log_2(m+1)}{4\\binom{m+2}{2}}.\n$$\n- For every $m\\ge 3$, $I_m(y)\\le I_m(a_{m+2})$, with equality exactly for $y=a_{m+2}$ or $y=\\bar a_{m+2}$. The maximum is\n$$\nI_m(a_{m+2})=\\log_2\\binom{m+2}{2}\n-\\frac{(m+1)\\log_2(m+1)}{\\binom{m+2}{2}}.\n$$\n- For $m=0$, every received word of length $2$ has entropy $I_0(y)=0$.\n- For $m=1$, the maximum is $I_1(010)$ and is attained exactly by the nonconstant words of length $3$.\n- For $m=2$, the maximum is $I_2(0110)$ and is attained exactly by $0110$ and $1001$.",
+          "title": "Maximal input entropy for binary two-deletion and two-insertion channels (Singhvi et al.)",
+          "value": "The maximum posterior entropy and all words attaining it characterize the channel outputs that preserve the greatest uncertainty about a uniformly transmitted input when exactly two errors occur."
+        },
+        "zh": {
+          "statement": "确定二进制双删除和双插入信道中达到最大输入熵的序列及其对应的最大值。定义接收字 $y$ 对应的后验熵为\n$$\nD_m(y)=H\\left(x\\mapsto\\frac{N(y,x)}{\\sum_{z\\in\\{0,1\\}^{m+2}}N(y,z)}\\right),\\qquad y\\in\\{0,1\\}^m,\n$$\n其中 $x$ 遍历 $\\{0,1\\}^{m+2}$，以及\n$$\nI_m(y)=H\\left(x\\mapsto\\frac{N(x,y)}{\\sum_{z\\in\\{0,1\\}^{m}}N(z,y)}\\right),\\qquad y\\in\\{0,1\\}^{m+2},\n$$\n其中 $x$ 遍历 $\\{0,1\\}^m$。这里的 $m$ 在删除信道中表示接收长度，在插入信道中表示发送长度。\n\n证明以下精确刻画。\n\n- 对每个 $m\\ge 1$，有 $D_m(y)\\le D_m(a_m)$，且等号成立当且仅当 $y=a_m$ 或 $y=\\bar a_m$。最大值为\n$$\nD_m(a_m)=\\log_2\\left(4\\binom{m+2}{2}\\right)\n-\\frac{4m^2+3m\\log_2 3+(m+1)\\log_2(m+1)}{4\\binom{m+2}{2}}.\n$$\n- 对每个 $m\\ge 3$，有 $I_m(y)\\le I_m(a_{m+2})$，且等号成立当且仅当 $y=a_{m+2}$ 或 $y=\\bar a_{m+2}$。最大值为\n$$\nI_m(a_{m+2})=\\log_2\\binom{m+2}{2}\n-\\frac{(m+1)\\log_2(m+1)}{\\binom{m+2}{2}}.\n$$\n- 当 $m=0$ 时，每个长度为 $2$ 的接收字的输入熵均为 $I_0(y)=0$。\n- 当 $m=1$ 时，最大值为 $I_1(010)$，恰由长度为 $3$ 的非常值字达到。\n- 当 $m=2$ 时，最大值为 $I_2(0110)$，恰由 $0110$ 和 $1001$ 达到。",
+          "title": "Singhvi 等人关于二进制双删除及双插入信道的最大输入熵问题",
+          "value": "最大后验熵及全部达到最大值的字刻画了恰发生两次错误时，哪些信道输出保留最多关于均匀发送输入的不确定性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shubhransh Singhvi",
+          "Omer Sabary",
+          "Daniella Bar-Lev",
+          "Eitan Yaakobi"
+        ],
+        "locator": "§VII-A, first bullet, “Maximal Input Entropy for k = 2”, PDF p. 16. The embedding numbers and conditional channel probabilities are defined in §III, PDF p. 3; uniform transmission and the two posterior entropy expressions are in §III–IV, PDF pp. 4–5 (Lemma 1, Remark 2, Lemmas 2–3).",
+        "path": "README.md",
+        "prior_credit": "Singhvi, Sabary, Bar-Lev and Yaakobi characterize the minimum input entropies and pose the maximum question in §VII-A. TrureTuring preregistered the precise binary claim in issue #19173 and establishes its seven clauses in the fixed theorem D5.S3.Entropy.SinghviMaxInputEntropy.claim, lines 127–151, and result, lines 549–550, at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+        "revision": "f93948ee55b09c934568670d10d4532585f1c766",
+        "sha256": "0d4f0a0a84d625181924742c98c28fff2a22fce4e6cc544d7bc53a6a84d8a8ca"
+      },
+      "state": "preparing",
+      "target_digest": "b05a39f9df22d498990002131b9ba168cf0437421d47380ac00beeccf23ed039"
+    }
+  }
 }
