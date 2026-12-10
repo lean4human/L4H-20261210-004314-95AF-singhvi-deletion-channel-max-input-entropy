@@ -24,6 +24,30 @@
           "value": "最大后验熵及全部达到最大值的字刻画了恰发生两次错误时，哪些信道输出保留最多关于均匀发送输入的不确定性。"
         }
       },
+      "review": {
+        "boundary_cases": "Deletion starts at received length one. Insertion covers transmitted lengths zero, one, two individually and begins its general case at three. Zero probability contributes zero and the empty insertion input has a single available word.",
+        "correspondence": {
+          "conclusion": "The seven conjuncts give two alternating equality classifications, their two maximum values, and the three separate insertion statements for received lengths two, three and four.",
+          "correspondence": "Frozen README lines 17–29 and Target.lean lines 17–38 agree clause by clause. README lines 5–13 and 37 correspond to the embedding count, entropy and normalized posterior definitions in Target.lean lines 5–16.",
+          "definitions": "Section III defines masks as increasing index sets with multiplicity and gives both channel laws. Lemmas 2 and 3 give the two input entropies after uniform-prior normalization. The frozen Lean target divides the finite negative x log x sum by log 2.",
+          "hypotheses": "All words are binary with uniformly distributed transmitted words of each length. With two uniformly selected positions, deletion sends length m+2 to m and insertion sends length m to m+2 with uniformly chosen inserted bits.",
+          "reviewer": "site-review-TRy06BlzSkAbj3M3SbbhT5gABrOAniAzvSHh7o4ZXLw",
+          "scope": "The registered binary answer fixes positive received length for deletion and all natural transmitted lengths for insertion. The trivial empty deletion output has entropy two bits by the uniform input law. The cutoff and short cases are explicit in the registered target.",
+          "source_statement": "arXiv:2407.10026v2, Section VII-A, first bullet, PDF page 16, asks for the words and maximum input entropy for both fixed two-error channels. The definitions and model are in Sections III and IV."
+        },
+        "dependencies": "The frozen target imports Mathlib for lists, finite words and sums, real logarithms and binomial coefficients. The separate proof imports the pinned TrureTuring module and uses its result at lines 549–550.",
+        "domains": "Natural m is received length for deletion and transmitted length for insertion. A binary word of length t is Fin t → Bool. Received lengths are m and m+2 respectively, and entropies are real-valued.",
+        "evidence": {
+          "audit_sha256": "52257225e6d230706f14705815b12e9c8b2422dc8214db995487fd62ebde9145",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b978a36062e776e4ecab96ddaf97b515f1f8083fc0120e9b022569230688307b"
+        },
+        "nonvacuity": "Each deletion output has a supersequence obtained by adding two bits. Each insertion output has a subsequence obtained by removing two positions. The sum of mask counts is positive in every covered case, and the proposed maximizers exist in their specified word spaces.",
+        "preparer": "site-publication-f93948ee55b09c934568670d10d4532585f1c766",
+        "reviewer": "site-review-TRy06BlzSkAbj3M3SbbhT5gABrOAniAzvSHh7o4ZXLw",
+        "source_sha256": "0d4f0a0a84d625181924742c98c28fff2a22fce4e6cc544d7bc53a6a84d8a8ca",
+        "target_digest": "b05a39f9df22d498990002131b9ba168cf0437421d47380ac00beeccf23ed039"
+      },
       "source": {
         "authors": [
           "Shubhransh Singhvi",
@@ -37,7 +61,7 @@
         "revision": "f93948ee55b09c934568670d10d4532585f1c766",
         "sha256": "0d4f0a0a84d625181924742c98c28fff2a22fce4e6cc544d7bc53a6a84d8a8ca"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b05a39f9df22d498990002131b9ba168cf0437421d47380ac00beeccf23ed039"
     }
   }

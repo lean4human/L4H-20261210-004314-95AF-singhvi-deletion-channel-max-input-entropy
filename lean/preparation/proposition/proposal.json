@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "- For every $m\\ge 1$, $D_m(y)\\le D_m(a_m)$, with equality exactly for $y=a_m$ or $y=\\bar a_m$. The maximum is",
+      "id": "deletion-maximizers",
+      "lean_fragment": "  (∀ m : ℕ, 1 ≤ m → ∀ y : Fin m → Bool,\n      (singhviShannonEntropy (deletionPosterior y) / Real.log 2) ≤ (singhviShannonEntropy (deletionPosterior ((fun i : Fin m => decide (i.val % 2 = 1)))) / Real.log 2) ∧\n      ((singhviShannonEntropy (deletionPosterior y) / Real.log 2) = (singhviShannonEntropy (deletionPosterior ((fun i : Fin m => decide (i.val % 2 = 1)))) / Real.log 2) ↔\n        y = (fun i : Fin m => decide (i.val % 2 = 1)) ∨ y = fun i => !(fun i : Fin m => decide (i.val % 2 = 1)) i)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_m(a_m)=\\log_2\\left(4\\binom{m+2}{2}\\right)\n-\\frac{4m^2+3m\\log_2 3+(m+1)\\log_2(m+1)}{4\\binom{m+2}{2}}.",
+      "id": "deletion-value",
+      "lean_fragment": "  (∀ m : ℕ, 1 ≤ m → (singhviShannonEntropy (deletionPosterior ((fun i : Fin m => decide (i.val % 2 = 1)))) / Real.log 2) =\n      Real.logb 2 (4 * (m + 2).choose 2) -\n        (4 * (m : ℝ) ^ 2 + 3 * m * Real.logb 2 3 + (m + 1) * Real.logb 2 (m + 1)) /\n          (4 * (m + 2).choose 2)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For every $m\\ge 3$, $I_m(y)\\le I_m(a_{m+2})$, with equality exactly for $y=a_{m+2}$ or $y=\\bar a_{m+2}$. The maximum is",
+      "id": "insertion-maximizers",
+      "lean_fragment": "  (∀ m : ℕ, 3 ≤ m → ∀ y : Fin (m + 2) → Bool,\n      (singhviShannonEntropy (insertionPosterior y) / Real.log 2) ≤ (singhviShannonEntropy (insertionPosterior ((fun i : Fin (m + 2) => decide (i.val % 2 = 1)))) / Real.log 2) ∧\n      ((singhviShannonEntropy (insertionPosterior y) / Real.log 2) = (singhviShannonEntropy (insertionPosterior ((fun i : Fin (m + 2) => decide (i.val % 2 = 1)))) / Real.log 2) ↔\n        y = (fun i : Fin (m + 2) => decide (i.val % 2 = 1)) ∨ y = fun i => !(fun i : Fin (m + 2) => decide (i.val % 2 = 1)) i)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "I_m(a_{m+2})=\\log_2\\binom{m+2}{2}\n-\\frac{(m+1)\\log_2(m+1)}{\\binom{m+2}{2}}.",
+      "id": "insertion-value",
+      "lean_fragment": "  (∀ m : ℕ, 3 ≤ m → (singhviShannonEntropy (insertionPosterior ((fun i : Fin (m + 2) => decide (i.val % 2 = 1)))) / Real.log 2) =\n      Real.logb 2 ((m + 2).choose 2) - (m + 1) * Real.logb 2 (m + 1) / (m + 2).choose 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For $m=0$, every received word of length $2$ has entropy $I_0(y)=0$.",
+      "id": "insertion-zero",
+      "lean_fragment": "  (∀ y : Fin 2 → Bool, (singhviShannonEntropy (insertionPosterior (m := 0) y) / Real.log 2) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For $m=1$, the maximum is $I_1(010)$ and is attained exactly by the nonconstant words of length $3$.",
+      "id": "insertion-one",
+      "lean_fragment": "  (∀ y : Fin 3 → Bool,\n      (singhviShannonEntropy (insertionPosterior (m := 1) y) / Real.log 2) ≤ (singhviShannonEntropy (insertionPosterior ((fun i : Fin 3 => decide (i.val % 2 = 1)))) / Real.log 2) ∧\n      ((singhviShannonEntropy (insertionPosterior (m := 1) y) / Real.log 2) = (singhviShannonEntropy (insertionPosterior ((fun i : Fin 3 => decide (i.val % 2 = 1)))) / Real.log 2) ↔ ∃ i j, y i ≠ y j)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For $m=2$, the maximum is $I_2(0110)$ and is attained exactly by $0110$ and $1001$.",
+      "id": "insertion-two",
+      "lean_fragment": "  (∀ y : Fin 4 → Bool,\n      (singhviShannonEntropy (insertionPosterior (m := 2) y) / Real.log 2) ≤ (singhviShannonEntropy (insertionPosterior (m := 2) ![false, true, true, false]) / Real.log 2) ∧\n      ((singhviShannonEntropy (insertionPosterior (m := 2) y) / Real.log 2) = (singhviShannonEntropy (insertionPosterior (m := 2) ![false, true, true, false]) / Real.log 2) ↔\n        y = ![false, true, true, false] ∨ y = ![true, false, false, true]))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f93948ee55b09c934568670d10d4532585f1c766",
+  "reading": {
+    "en": {
+      "contribution": "The target identifies every maximizing output and its entropy for positive received lengths under two deletions, and for all transmitted lengths under two insertions. It gives closed formulas in the main regimes and exact values at specified words in the short insertion cases.",
+      "credit": "Shubhransh Singhvi, Omer Sabary, Daniella Bar-Lev and Eitan Yaakobi pose the maximum question in Section VII-A of arXiv:2407.10026v2. TrureTuring issue #19173 fixed the exact binary claim. D5.S3.Entropy.SinghviMaxInputEntropy.result proves claim at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+      "motivation": "Knowing which received words give the largest posterior entropy identifies the outputs that leave the most uncertainty about a uniformly transmitted binary input after exactly two errors.",
+      "statement": "Determine the sequences attaining maximum input entropy and the corresponding values for the binary two-deletion and two-insertion channels. Define the posterior entropies of the received word $y$ by\n$$\nD_m(y)=H\\left(x\\mapsto\\frac{N(y,x)}{\\sum_{z\\in\\{0,1\\}^{m+2}}N(y,z)}\\right),\\qquad y\\in\\{0,1\\}^m,\n$$\nwhere $x$ ranges over $\\{0,1\\}^{m+2}$, and\n$$\nI_m(y)=H\\left(x\\mapsto\\frac{N(x,y)}{\\sum_{z\\in\\{0,1\\}^{m}}N(z,y)}\\right),\\qquad y\\in\\{0,1\\}^{m+2},\n$$\nwhere $x$ ranges over $\\{0,1\\}^m$. Here $m$ is the received length for deletion and the transmitted length for insertion.\n\nEstablish the following precise characterization.\n\n- For every $m\\ge 1$, $D_m(y)\\le D_m(a_m)$, with equality exactly for $y=a_m$ or $y=\\bar a_m$. The maximum is\n$$\nD_m(a_m)=\\log_2\\left(4\\binom{m+2}{2}\\right)\n-\\frac{4m^2+3m\\log_2 3+(m+1)\\log_2(m+1)}{4\\binom{m+2}{2}}.\n$$\n- For every $m\\ge 3$, $I_m(y)\\le I_m(a_{m+2})$, with equality exactly for $y=a_{m+2}$ or $y=\\bar a_{m+2}$. The maximum is\n$$\nI_m(a_{m+2})=\\log_2\\binom{m+2}{2}\n-\\frac{(m+1)\\log_2(m+1)}{\\binom{m+2}{2}}.\n$$\n- For $m=0$, every received word of length $2$ has entropy $I_0(y)=0$.\n- For $m=1$, the maximum is $I_1(010)$ and is attained exactly by the nonconstant words of length $3$.\n- For $m=2$, the maximum is $I_2(0110)$ and is attained exactly by $0110$ and $1001$.",
+      "title": "Maximal input entropy for binary two-deletion and two-insertion channels (Singhvi et al.)"
+    },
+    "zh": {
+      "contribution": "命题刻画双删除时每个正接收长度及双插入时每个发送长度的全部最大化序列和最大熵。主要区间给出闭式，短插入区间以指定接收字的熵给出精确值。",
+      "credit": "Shubhransh Singhvi、Omer Sabary、Daniella Bar-Lev 和 Eitan Yaakobi 在 arXiv:2407.10026v2 第 VII-A 节提出最大化问题。TrureTuring 在议题 #19173 固定该二进制命题，并在提交 b253d330cf4d798996da941c53ba792e34f46e40 以 D5.S3.Entropy.SinghviMaxInputEntropy.result 证明 claim。",
+      "motivation": "在均匀发送二进制字且恰发生两次错误时，找出后验熵最大的接收字可以确定哪些输出给发送字留下最多不确定性。",
+      "statement": "确定二进制双删除和双插入信道中达到最大输入熵的序列及其对应的最大值。定义接收字 $y$ 对应的后验熵为\n$$\nD_m(y)=H\\left(x\\mapsto\\frac{N(y,x)}{\\sum_{z\\in\\{0,1\\}^{m+2}}N(y,z)}\\right),\\qquad y\\in\\{0,1\\}^m,\n$$\n其中 $x$ 遍历 $\\{0,1\\}^{m+2}$，以及\n$$\nI_m(y)=H\\left(x\\mapsto\\frac{N(x,y)}{\\sum_{z\\in\\{0,1\\}^{m}}N(z,y)}\\right),\\qquad y\\in\\{0,1\\}^{m+2},\n$$\n其中 $x$ 遍历 $\\{0,1\\}^m$。这里的 $m$ 在删除信道中表示接收长度，在插入信道中表示发送长度。\n\n证明以下精确刻画。\n\n- 对每个 $m\\ge 1$，有 $D_m(y)\\le D_m(a_m)$，且等号成立当且仅当 $y=a_m$ 或 $y=\\bar a_m$。最大值为\n$$\nD_m(a_m)=\\log_2\\left(4\\binom{m+2}{2}\\right)\n-\\frac{4m^2+3m\\log_2 3+(m+1)\\log_2(m+1)}{4\\binom{m+2}{2}}.\n$$\n- 对每个 $m\\ge 3$，有 $I_m(y)\\le I_m(a_{m+2})$，且等号成立当且仅当 $y=a_{m+2}$ 或 $y=\\bar a_{m+2}$。最大值为\n$$\nI_m(a_{m+2})=\\log_2\\binom{m+2}{2}\n-\\frac{(m+1)\\log_2(m+1)}{\\binom{m+2}{2}}.\n$$\n- 当 $m=0$ 时，每个长度为 $2$ 的接收字的输入熵均为 $I_0(y)=0$。\n- 当 $m=1$ 时，最大值为 $I_1(010)$，恰由长度为 $3$ 的非常值字达到。\n- 当 $m=2$ 时，最大值为 $I_2(0110)$，恰由 $0110$ 和 $1001$ 达到。",
+      "title": "Singhvi 等人关于二进制双删除及双插入信道的最大输入熵问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-004314-95AF-singhvi-deletion-channel-max-input-entropy",
+  "review_scope": {
+    "boundary_cases": "Deletion starts at received length one. Insertion covers transmitted lengths zero, one, two individually and begins its general case at three. Zero probability contributes zero and the empty insertion input has a single available word.",
+    "correspondence": {
+      "conclusion": "The seven conjuncts give two alternating equality classifications, their two maximum values, and the three separate insertion statements for received lengths two, three and four.",
+      "correspondence": "Frozen README lines 17–29 and Target.lean lines 17–38 agree clause by clause. README lines 5–13 and 37 correspond to the embedding count, entropy and normalized posterior definitions in Target.lean lines 5–16.",
+      "definitions": "Section III defines masks as increasing index sets with multiplicity and gives both channel laws. Lemmas 2 and 3 give the two input entropies after uniform-prior normalization. The frozen Lean target divides the finite negative x log x sum by log 2.",
+      "hypotheses": "All words are binary with uniformly distributed transmitted words of each length. With two uniformly selected positions, deletion sends length m+2 to m and insertion sends length m to m+2 with uniformly chosen inserted bits.",
+      "reviewer": "site-review-TRy06BlzSkAbj3M3SbbhT5gABrOAniAzvSHh7o4ZXLw",
+      "scope": "The registered binary answer fixes positive received length for deletion and all natural transmitted lengths for insertion. The trivial empty deletion output has entropy two bits by the uniform input law. The cutoff and short cases are explicit in the registered target.",
+      "source_statement": "arXiv:2407.10026v2, Section VII-A, first bullet, PDF page 16, asks for the words and maximum input entropy for both fixed two-error channels. The definitions and model are in Sections III and IV."
+    },
+    "dependencies": "The frozen target imports Mathlib for lists, finite words and sums, real logarithms and binomial coefficients. The separate proof imports the pinned TrureTuring module and uses its result at lines 549–550.",
+    "domains": "Natural m is received length for deletion and transmitted length for insertion. A binary word of length t is Fin t → Bool. Received lengths are m and m+2 respectively, and entropies are real-valued.",
+    "nonvacuity": "Each deletion output has a supersequence obtained by adding two bits. Each insertion output has a subsequence obtained by removing two positions. The sum of mask counts is positive in every covered case, and the proposed maximizers exist in their specified word spaces.",
+    "preparer": "site-publication-f93948ee55b09c934568670d10d4532585f1c766",
+    "reviewer": "site-review-TRy06BlzSkAbj3M3SbbhT5gABrOAniAzvSHh7o4ZXLw",
+    "source_sha256": "0d4f0a0a84d625181924742c98c28fff2a22fce4e6cc544d7bc53a6a84d8a8ca",
+    "target_digest": "b05a39f9df22d498990002131b9ba168cf0437421d47380ac00beeccf23ed039"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shubhransh Singhvi",
+      "Omer Sabary",
+      "Daniella Bar-Lev",
+      "Eitan Yaakobi"
+    ],
+    "locator": "§VII-A, first bullet, “Maximal Input Entropy for k = 2”, PDF p. 16. The embedding numbers and conditional channel probabilities are defined in §III, PDF p. 3; uniform transmission and the two posterior entropy expressions are in §III–IV, PDF pp. 4–5 (Lemma 1, Remark 2, Lemmas 2–3).",
+    "path": "README.md",
+    "prior_credit": "Singhvi, Sabary, Bar-Lev and Yaakobi characterize the minimum input entropies and pose the maximum question in §VII-A. TrureTuring preregistered the precise binary claim in issue #19173 and establishes its seven clauses in the fixed theorem D5.S3.Entropy.SinghviMaxInputEntropy.claim, lines 127–151, and result, lines 549–550, at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+    "revision": "f93948ee55b09c934568670d10d4532585f1c766",
+    "sha256": "0d4f0a0a84d625181924742c98c28fff2a22fce4e6cc544d7bc53a6a84d8a8ca"
+  },
+  "source_digest": "0d4f0a0a84d625181924742c98c28fff2a22fce4e6cc544d7bc53a6a84d8a8ca",
+  "sources": {
+    "README.md": {
+      "sha256": "0d4f0a0a84d625181924742c98c28fff2a22fce4e6cc544d7bc53a6a84d8a8ca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Count all increasing position masks realizing the shorter binary word. -/\ndef singhviEmbeddingCount {m n : ℕ} (x : Fin m → Bool) (y : Fin n → Bool) : ℕ :=\n  ((List.ofFn y).sublists.filter (fun s => s = List.ofFn x)).length\n\n/-- Shannon entropy of a finite probability law in natural logarithm units. -/\nnoncomputable def singhviShannonEntropy {ι : Type*} [Fintype ι] (p : ι → ℝ) : ℝ :=\n  ∑ i, Real.negMulLog (p i)\n\n/-- Exact maxima and equality cases for the binary channels with two errors. -/\ndef wishpool_target_prop : Prop :=\n  let deletionPosterior := (fun {m : ℕ} (y : Fin m → Bool) (x : Fin (m + 2) → Bool) => (singhviEmbeddingCount y x : ℝ) / ∑ x' : Fin (m + 2) → Bool, (singhviEmbeddingCount y x' : ℝ));\n  let insertionPosterior := (fun {m : ℕ} (y : Fin (m + 2) → Bool) (x : Fin m → Bool) => (singhviEmbeddingCount x y : ℝ) / ∑ x' : Fin m → Bool, (singhviEmbeddingCount x' y : ℝ));\n  (∀ m : ℕ, 1 ≤ m → ∀ y : Fin m → Bool,\n      (singhviShannonEntropy (deletionPosterior y) / Real.log 2) ≤ (singhviShannonEntropy (deletionPosterior ((fun i : Fin m => decide (i.val % 2 = 1)))) / Real.log 2) ∧\n      ((singhviShannonEntropy (deletionPosterior y) / Real.log 2) = (singhviShannonEntropy (deletionPosterior ((fun i : Fin m => decide (i.val % 2 = 1)))) / Real.log 2) ↔\n        y = (fun i : Fin m => decide (i.val % 2 = 1)) ∨ y = fun i => !(fun i : Fin m => decide (i.val % 2 = 1)) i)) ∧\n  (∀ m : ℕ, 1 ≤ m → (singhviShannonEntropy (deletionPosterior ((fun i : Fin m => decide (i.val % 2 = 1)))) / Real.log 2) =\n      Real.logb 2 (4 * (m + 2).choose 2) -\n        (4 * (m : ℝ) ^ 2 + 3 * m * Real.logb 2 3 + (m + 1) * Real.logb 2 (m + 1)) /\n          (4 * (m + 2).choose 2)) ∧\n  (∀ m : ℕ, 3 ≤ m → ∀ y : Fin (m + 2) → Bool,\n      (singhviShannonEntropy (insertionPosterior y) / Real.log 2) ≤ (singhviShannonEntropy (insertionPosterior ((fun i : Fin (m + 2) => decide (i.val % 2 = 1)))) / Real.log 2) ∧\n      ((singhviShannonEntropy (insertionPosterior y) / Real.log 2) = (singhviShannonEntropy (insertionPosterior ((fun i : Fin (m + 2) => decide (i.val % 2 = 1)))) / Real.log 2) ↔\n        y = (fun i : Fin (m + 2) => decide (i.val % 2 = 1)) ∨ y = fun i => !(fun i : Fin (m + 2) => decide (i.val % 2 = 1)) i)) ∧\n  (∀ m : ℕ, 3 ≤ m → (singhviShannonEntropy (insertionPosterior ((fun i : Fin (m + 2) => decide (i.val % 2 = 1)))) / Real.log 2) =\n      Real.logb 2 ((m + 2).choose 2) - (m + 1) * Real.logb 2 (m + 1) / (m + 2).choose 2) ∧\n  (∀ y : Fin 2 → Bool, (singhviShannonEntropy (insertionPosterior (m := 0) y) / Real.log 2) = 0) ∧\n  (∀ y : Fin 3 → Bool,\n      (singhviShannonEntropy (insertionPosterior (m := 1) y) / Real.log 2) ≤ (singhviShannonEntropy (insertionPosterior ((fun i : Fin 3 => decide (i.val % 2 = 1)))) / Real.log 2) ∧\n      ((singhviShannonEntropy (insertionPosterior (m := 1) y) / Real.log 2) = (singhviShannonEntropy (insertionPosterior ((fun i : Fin 3 => decide (i.val % 2 = 1)))) / Real.log 2) ↔ ∃ i j, y i ≠ y j)) ∧\n  (∀ y : Fin 4 → Bool,\n      (singhviShannonEntropy (insertionPosterior (m := 2) y) / Real.log 2) ≤ (singhviShannonEntropy (insertionPosterior (m := 2) ![false, true, true, false]) / Real.log 2) ∧\n      ((singhviShannonEntropy (insertionPosterior (m := 2) y) / Real.log 2) = (singhviShannonEntropy (insertionPosterior (m := 2) ![false, true, true, false]) / Real.log 2) ↔\n        y = ![false, true, true, false] ∨ y = ![true, false, false, true]))\n",
+    "state": "preparing",
+    "target_digest": "b05a39f9df22d498990002131b9ba168cf0437421d47380ac00beeccf23ed039"
+  },
+  "target_id": "proposition"
+}
